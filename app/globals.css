@@ -1,0 +1,65 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=recoleta@400,500&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface-base: #F8F6F2;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-overlay: #F0EDE8;
+  --color-surface-dark: #12141A;
+  --color-surface-border: rgba(0,0,0,0.08);
+  --color-surface-border-dark: rgba(255,255,255,0.08);
+
+  --color-accent: #1B3A5C;
+  --color-accent-mid: #2E5F8A;
+  --color-accent-dim: rgba(27,58,92,0.08);
+
+  --color-text-primary: #111014;
+  --color-text-muted: #6B6760;
+  --color-text-faint: #B0ADA8;
+  --color-text-on-dark: #F8F6F2;
+
+  --font-primary: 'Satoshi', sans-serif;
+  --font-accent: 'Recoleta', serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  body {
+    font-family: 'Satoshi', sans-serif;
+    background-color: #F8F6F2;
+    color: #111014;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(27,58,92,0.12);
+    color: #111014;
+  }
+}
+
+@layer utilities {
+  .font-accent {
+    font-family: 'Recoleta', serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
